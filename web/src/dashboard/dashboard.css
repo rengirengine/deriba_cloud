@@ -1,0 +1,719 @@
+/* Pages after the sign-in. globals.css defines the colors, buttons and sizes. */
+:root {
+  --width: 80rem;
+  --text-width: 44rem;
+}
+
+@media (min-width: 48rem) {
+  .header,
+  main,
+  .footer,
+  .dialog {
+    font-size: 0.9375rem;
+  }
+}
+
+.bar,
+main,
+.footer {
+  width: min(100% - 2rem, var(--width));
+  margin-inline: auto;
+}
+
+/* --- Header and footer --- */
+
+.header {
+  border-block-end: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-inline-start: auto;
+}
+
+.header a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+}
+
+.header nav a {
+  margin-block-end: -1px;
+  border-block-end: 3px solid transparent;
+  color: inherit;
+  text-decoration: none;
+}
+
+.header nav a:hover {
+  text-decoration: underline;
+}
+
+.header nav a[aria-current] {
+  border-block-end-color: var(--action);
+  font-weight: 700;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  padding-block: 0.5rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.footer a {
+  padding-block: 0.625rem;
+}
+
+/* --- Layout --- */
+
+main {
+  padding-block: 1.5rem 4rem;
+}
+
+main > * + *,
+.flow > * + * {
+  margin-block-start: 1rem;
+}
+
+main > section,
+main > .columns,
+main > .with-contents,
+.flow > section {
+  margin-block-start: 2rem;
+}
+
+.flow > section:first-child {
+  margin-block-start: 0;
+}
+
+.flow > h3 {
+  margin-block-start: 1.5rem;
+}
+
+h1 + p,
+h2 + p {
+  margin-block-start: 0.375rem;
+}
+
+/* Empty live regions must exist before their first text, but they must not take any space. */
+:is([role="status"], [role="alert"]):empty {
+  position: absolute;
+}
+
+[role="status"]:empty:first-child + * {
+  margin-block-start: 0;
+}
+
+main :is(p, form, article, pre, fieldset) {
+  max-width: var(--text-width);
+}
+
+.columns {
+  display: grid;
+  gap: 2rem 3rem;
+}
+
+.columns > * {
+  min-width: 0;
+}
+
+.columns > :empty {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .columns:has(> :last-child:not(:empty)) {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+  }
+
+  .with-contents {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, var(--text-width));
+    gap: 3rem;
+  }
+
+  .with-contents > nav {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+  }
+}
+
+.with-contents > nav a {
+  display: block;
+  padding-block: 0.375rem;
+}
+
+.with-contents > div > section + section {
+  margin-block-start: 2rem;
+  padding-block-start: 2rem;
+  border-block-start: 1px solid var(--line);
+}
+
+@media (max-width: 63.99rem) {
+  .with-contents > nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+
+  .with-contents > div {
+    margin-block-start: 1.5rem;
+  }
+}
+
+/* --- Text --- */
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.problem {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.notice {
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--line);
+}
+
+.as-written {
+  white-space: pre-line;
+}
+
+pre {
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font: inherit;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+code {
+  font: inherit;
+  font-weight: 700;
+}
+
+dl {
+  margin: 0;
+  border-block-start: 1px solid var(--line);
+}
+
+dl > div {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-block-end: 1px solid var(--line);
+}
+
+dt {
+  color: var(--secondary);
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* --- Cards --- */
+
+.card {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line);
+}
+
+h2 + .card:not(.next) {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+/* The problem or question that the person can answer now. */
+.next {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+}
+
+.next > :is(h2, h3),
+.card [role="status"] > :is(h2, h3) {
+  font-size: 1.125rem;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.5rem;
+}
+
+.more > * {
+  padding-block: 0.375rem;
+}
+
+.more > details[open] {
+  flex-basis: 100%;
+}
+
+summary {
+  width: fit-content;
+  padding-block: 0.375rem;
+  cursor: pointer;
+}
+
+details > p + p {
+  margin-block-start: 0.5rem;
+}
+
+/* --- Buttons and fields --- */
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.buttons:empty {
+  display: none;
+}
+
+.buttons:has(> .field) {
+  align-items: end;
+}
+
+.link {
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--action);
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+p > .link {
+  min-height: 0;
+}
+
+.link.danger {
+  color: var(--danger);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+td .link {
+  min-height: 1.5rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.toolbar > .field {
+  flex: 0 1 18rem;
+}
+
+.toolbar > .button:last-child {
+  margin-inline-start: auto;
+}
+
+.segments {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.segments button {
+  min-height: var(--target);
+  margin-inline-end: -1px;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--control);
+  background: var(--page);
+  cursor: pointer;
+}
+
+.segments button:hover {
+  background: var(--surface);
+}
+
+.segments button:first-child {
+  border-start-start-radius: var(--radius);
+  border-end-start-radius: var(--radius);
+}
+
+.segments button:last-child {
+  border-start-end-radius: var(--radius);
+  border-end-end-radius: var(--radius);
+}
+
+/* The selector includes the element, because the hover rule above would otherwise replace the background. */
+.segments button[aria-pressed="true"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--page);
+}
+
+.segments button:focus-visible {
+  z-index: 1;
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+  max-width: 28rem;
+}
+
+label.field,
+.field > label,
+legend {
+  font-weight: 700;
+}
+
+:is(input, select, textarea):not([type="radio"], [type="checkbox"]) {
+  width: 100%;
+  min-height: var(--target);
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  background: var(--page);
+  font-weight: 400;
+}
+
+textarea {
+  display: block;
+  resize: vertical;
+}
+
+.field:has(> textarea) {
+  max-width: var(--text-width);
+}
+
+.control {
+  display: flex;
+  gap: 0.5rem;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+legend {
+  padding: 0;
+}
+
+.choices {
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices label {
+  display: flex;
+  gap: 0.625rem;
+  padding-block: 0.375rem;
+  cursor: pointer;
+}
+
+.choices input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--action);
+}
+
+.choices label > span > strong {
+  display: block;
+}
+
+@media (pointer: coarse) {
+  .choices label,
+  .more > *,
+  .with-contents > nav a {
+    padding-block: 0.625rem;
+  }
+
+  td .link {
+    min-height: var(--target);
+  }
+}
+
+/* --- Lists and tables --- */
+
+.lines {
+  max-width: var(--text-width);
+}
+
+.lines li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  padding-block: 0.5rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.lines li > span:first-child {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+/* The texts are aligned, regardless of the length of the times. */
+.lines:has(time) {
+  display: grid;
+  grid-template-columns: fit-content(9rem) 1fr;
+  column-gap: 1rem;
+}
+
+.lines:has(time) li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.lines time {
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lines li > span > .secondary {
+  display: block;
+}
+
+.connection {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 1rem;
+  border-block-end: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+/* On narrow screens, the state appears below the name, because the column between the name and the button is too narrow. */
+@media (max-width: 47.99rem) {
+  .connection {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .connection > [role="status"] {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    padding-block-end: 0.5rem;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+  vertical-align: baseline;
+}
+
+thead th {
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+tbody th {
+  font-weight: 400;
+}
+
+/* Long e-mail addresses would otherwise make the table wider than the screen. The first column receives the space that the
+ * other columns do not require. */
+@media (max-width: 47.99rem) {
+  .members :is(th, td) {
+    padding-inline: 0.375rem;
+  }
+
+  .members tbody th {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+.number {
+  text-align: end;
+}
+
+.macs tbody a {
+  font-weight: 700;
+}
+
+.macs tbody tr:hover {
+  background: var(--surface);
+}
+
+.macs thead th {
+  padding-block: 0;
+}
+
+.macs thead button {
+  min-height: var(--target);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.macs thead button:hover {
+  text-decoration: underline;
+}
+
+/* A triangle that points in the direction of the sorting. */
+[aria-sort] button::after {
+  content: "";
+  display: inline-block;
+  margin-inline-start: 0.375rem;
+  border-inline: 0.25rem solid transparent;
+  vertical-align: 0.125rem;
+}
+
+[aria-sort="ascending"] button::after {
+  border-block-end: 0.375rem solid currentColor;
+}
+
+[aria-sort="descending"] button::after {
+  border-block-start: 0.375rem solid currentColor;
+}
+
+.scrolls {
+  overflow-x: auto;
+}
+
+.scrolls :is(th, td) {
+  white-space: nowrap;
+}
+
+/* --- Graphs --- */
+
+.graphs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 0.5rem 2rem;
+}
+
+figure {
+  min-width: 0;
+  margin: 0.5rem 0 0;
+}
+
+/* The value at the pointer replaces the summary without moving the graph. */
+figcaption {
+  display: grid;
+}
+
+figcaption > * {
+  grid-area: 1 / 1;
+}
+
+.covered {
+  visibility: hidden;
+}
+
+.u-hz .u-cursor-x {
+  border-inline-end: 1px solid var(--text);
+}
+
+/* --- Dialogs --- */
+
+.behind-dialog {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  height: var(--visual-viewport-height);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 50%);
+}
+
+.dialog {
+  width: min(100%, 32rem);
+  max-height: 100%;
+  overflow: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  background: var(--page);
+}
+
+.dialog [role] {
+  outline: none;
+}
+
+/* --- Narrow screens --- */
+
+@media (min-width: 48rem) {
+  .narrow {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .wide {
+    display: none;
+  }
+
+  main {
+    padding-block-start: 1.25rem;
+  }
+
+  .narrow.secondary {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  article .button,
+  .toolbar > .field {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+/* Contrast themes replace the colors, which otherwise mark the selected button and the direction of the sorting. */
+@media (forced-colors: active) {
+  .segments button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  [aria-sort] button::after {
+    forced-color-adjust: none;
+    border-block-color: ButtonText;
+  }
+}

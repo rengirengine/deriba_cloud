@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Sign-in canceled{% endblock %}
+{% block content %}
+<h1>Sign-in canceled</h1>
+<p>If you do not want to use a Google or Microsoft account, you can sign in with a code that we send to your e-mail address.</p>
+<p><a class="button" href="{% url 'account_request_login_code' %}">Sign in with a code</a></p>
+{% endblock %}

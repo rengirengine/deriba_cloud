@@ -1,0 +1,7 @@
+{
+  "comment": "This key pair is only for tests. No release contains its public key. The server of Deriba has a copy of this file and must produce the same key.",
+  "private_seed_base64": "sdJRPVg28Wn/hkrv/obhk9GWqF8xY/oRXTxSnyeD3Cw=",
+  "public_key_base64": "1g+kHc4xZ+vtT6SepgFZ7XqgYEAGln2/cJCkpTx/Ntw=",
+  "payload": "{\"id\":\"8f1c2f0e-6c39-4f7e-9a53-2d1b7c5e4a10\",\"email\":\"anna@example.com\",\"issued\":\"2026-12-27\",\"kind\":\"personal\"}",
+  "key": "DRB1.eyJpZCI6IjhmMWMyZjBlLTZjMzktNGY3ZS05YTUzLTJkMWI3YzVlNGExMCIsImVtYWlsIjoiYW5uYUBleGFtcGxlLmNvbSIsImlzc3VlZCI6IjIwMjYtMTItMjciLCJraW5kIjoicGVyc29uYWwifQ.aPG1oaIta9tt5pNgTCb5EyBwx9THGHHI3HXe5jipJo95hni2bcFikXMULe65g6y-LYagY675x-R1taxAJZXoDw"
+}

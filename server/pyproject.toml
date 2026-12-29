@@ -1,0 +1,47 @@
+[project]
+name = "deriba-server"
+version = "0.1.0"
+description = "The server of Deriba for companies"
+requires-python = ">=3.13"
+dependencies = [
+    "cryptography>=51.0.1",
+    "django>=6.1.4",
+    "django-allauth[socialaccount]>=65.23.3",
+    "django-ninja>=1.8.0",
+    "django-unfold>=0.113.0",
+    "httpx>=0.29.0",
+    "procrastinate[django]>=3.12.0",
+    "psycopg[binary,pool]>=3.3.11",
+    "uvicorn[standard]>=0.58.0",
+    "whitenoise>=6.12.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "DJ", "S", "PT"]
+ignore = ["E501", "S101", "RUF012", "DJ001", "S603", "S607", "PT011"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "deriba.settings"
+python_files = ["test_*.py"]
+addopts = "-q"
+filterwarnings = ["error", "ignore::DeprecationWarning", "ignore::PendingDeprecationWarning"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = ["S105", "S106", "S608"]
+"fleet/apps.py" = ["S608"]
+"fleet/management/commands/invent.py" = ["S311"]

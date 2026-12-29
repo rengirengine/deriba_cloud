@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Confirm your identity{% endblock %}
+{% block content %}
+<h1>Confirm your identity</h1>
+<p>This action requires a code, which we will send to your e-mail address. After you have entered the code, Deriba will not ask for another code for 10 minutes.</p>
+{% if form.recipient.errors %}<p class="error" role="alert">Deriba did not send a code, because too many codes were requested for this address or from your network within a minute. Try again in a minute.</p>{% endif %}
+{% for value, email in form.fields.recipient.choices %}
+<form method="post">
+  {% csrf_token %}
+  {{ redirect_field }}
+  <input type="hidden" name="recipient" value="{{ value }}">
+  <button type="submit" class="button">Send code to {{ email }}</button>
+</form>
+{% endfor %}
+<p><a href="{{ back }}">Cancel</a></p>
+{% endblock %}

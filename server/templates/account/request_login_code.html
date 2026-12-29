@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+{% block title %}{% if form.email.errors %}Error: {% endif %}Sign in{% endblock %}
+{% block content %}
+<h1>Sign in</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ redirect_field }}
+  <label for="id_email">Work e-mail address</label>
+  {% for error in form.email.errors %}<p class="error" id="error">{{ error }}</p>{% endfor %}
+  <input type="email" name="email" id="id_email" autocomplete="email" autofocus required value="{{ form.email.value|default:'' }}" aria-describedby="{% if form.email.errors %}error {% endif %}hint"{% if form.email.errors %} aria-invalid="true"{% endif %}>
+  <p class="secondary" id="hint">We will send a sign-in code to this address and create an account if you do not have one yet.</p>
+  <button type="submit" class="button">Send code</button>
+</form>
+{% get_providers as providers %}
+{% for provider in providers %}
+<p><a class="button other" href="{% provider_login_url provider %}">Sign in with {{ provider.name }}</a></p>
+{% endfor %}
+{% endblock %}

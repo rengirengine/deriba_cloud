@@ -1,0 +1,131 @@
+.site {
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 2rem;
+}
+
+.header,
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+}
+
+.header {
+  justify-content: space-between;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.header nav a[aria-current] {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.footer {
+  margin-top: 4rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.header .name,
+.header a,
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.header .name {
+  color: var(--text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Long texts are easier to read in short lines. */
+.site main > :is(h1, h2, h3, p, ul, ol, table, address) {
+  max-width: 44rem;
+}
+
+.site h1 {
+  margin: 2rem 0 1.25rem;
+  font-size: 1.75rem;
+}
+
+.site h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.site p {
+  margin: 0 0 1rem;
+}
+
+.site main :is(ul, ol) {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.site main li {
+  margin-bottom: 0.5rem;
+}
+
+.site code {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.operator {
+  margin-bottom: 1rem;
+  font-style: normal;
+  white-space: pre-line;
+}
+
+.table {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table tbody th {
+  font-weight: 400;
+}
+
+.table caption {
+  padding-bottom: 0.25rem;
+  text-align: left;
+}
+
+p.price {
+  margin-bottom: 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.problem {
+  color: var(--danger);
+  font-weight: 700;
+}

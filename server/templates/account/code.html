@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{% if verify_form.code.errors %}Error: {% endif %}Enter your code{% endblock %}
+{% block content %}
+<h1>Enter your code</h1>
+<p id="sent" role="status">{% if is_new_code %}We sent a new code to <strong>{{ email }}</strong>. It replaces the previous code but expires at the same time, 10 minutes after you requested the first code.{% else %}The code that we sent to <strong>{{ email }}</strong> is valid for 10 minutes.{% endif %}</p>
+<form method="post">
+  {% csrf_token %}
+  {{ redirect_field }}
+  <label for="id_code">Code</label>
+  {% for error in verify_form.code.errors %}<p class="error" id="error">{{ error }} Enter the code from the most recent e-mail.</p>{% endfor %}
+  <input name="code" id="id_code" autocomplete="one-time-code" autocapitalize="characters" autocorrect="off" spellcheck="false" autofocus required aria-describedby="{% if verify_form.code.errors %}error {% endif %}sent"{% if verify_form.code.errors %} aria-invalid="true"{% endif %}>
+  <button type="submit" class="button">Confirm code</button>
+</form>
+<p>If the e-mail does not arrive in your inbox, look for it in your spam folder.</p>
+{% if can_resend %}
+<form method="post">
+  {% csrf_token %}
+  {{ redirect_field }}
+  <input type="hidden" name="action" value="resend">
+  <button type="submit" class="button other">Send a new code</button>
+</form>
+{% endif %}
+<p>{% if user.is_authenticated %}<a href="{{ back }}">Cancel</a>{% else %}<a href="{{ request_login_code_url }}">Use a different e-mail address</a>{% endif %}</p>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}The sign-in failed{% endblock %}
+{% block content %}
+<h1>The sign-in failed</h1>
+<p>Google or Microsoft did not confirm your identity. Instead, you can sign in with a code that we send to your e-mail address.</p>
+<p><a class="button" href="{% url 'account_request_login_code' %}">Sign in with a code</a></p>
+{% endblock %}

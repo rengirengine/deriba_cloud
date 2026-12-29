@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Your e-mail address{% endblock %}
+{% block content %}
+<h1>Your e-mail address</h1>
+<form method="post">
+  {% csrf_token %}
+  <label for="id_email">Work e-mail address</label>
+  {% for error in form.email.errors %}<p class="error" id="error">{{ error }}</p>{% endfor %}
+  <input type="email" name="email" id="id_email" autocomplete="email" autofocus required value="{{ form.email.value|default:'' }}" aria-describedby="{% if form.email.errors %}error {% endif %}hint"{% if form.email.errors %} aria-invalid="true"{% endif %}>
+  <p class="secondary" id="hint">{{ account.get_provider.name }} did not provide your e-mail address. We will send a code to the address that you enter here to confirm that it belongs to you.</p>
+  <button type="submit" class="button">Send code</button>
+</form>
+{% endblock %}

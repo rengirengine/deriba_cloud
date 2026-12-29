@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Connect this Mac to your company{% endblock %}
+{% block content %}
+<h1>Connect this Mac to your company</h1>
+<p>Your company uses Deriba to monitor the internet connections of its Macs and to repair connection problems.</p>
+{% if has_package %}
+<ol>
+  <li>
+    <p>Copy the link of your company.</p>
+    <pre id="link">{{ link }}</pre>
+    <button type="button" class="button" id="copy" hidden>Copy link</button>
+    <span role="status" id="copied"></span>
+  </li>
+  <li><a href="/downloads/Deriba.dmg">Download Deriba</a>, open the downloaded file, and move the app to the Applications folder. The app requires macOS 26 or later and Apple silicon.</li>
+  <li>Open Deriba. In the settings of the app, click “Connect…” next to “Company”, paste the link, and click “Connect”.</li>
+</ol>
+<details>
+  <summary>Installation in Terminal or on older versions of macOS</summary>
+  <p>Install <a href="/downloads/Deriba.pkg">the package</a>, which requires macOS 13 or later and Apple silicon. Then enter this command in Terminal and confirm it with the password of an administrator of the Mac:</p>
+  <pre>sudo deriba connect {{ link }}</pre>
+</details>
+<script>
+  const button = document.getElementById("copy");
+  if (navigator.clipboard) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(document.getElementById("link").textContent);
+      document.getElementById("copied").textContent = "The link was copied.";
+    });
+  }
+</script>
+{% else %}
+<p><strong>Deriba is not available for download yet.</strong> Keep the address of this page, where you will find the download as soon as we release the first version.</p>
+{% endif %}
+<h2>Data that your company can see</h2>
+<ul>
+  <li>your name, the name and the model of this Mac, and the versions of macOS and Deriba</li>
+  <li>whether this Mac is on, and the time of its last report</li>
+  <li>the problems of your internet connection and their causes</li>
+  <li>the repairs that Deriba made</li>
+  <li>in an office, also the times of the problems and repairs, and the packet loss and round-trip time per minute</li>
+</ul>
+<p>Your company cannot see the websites that you visit or the name of your Wi-Fi network.</p>
+<p>While this Mac is at your home, your company can see only the days on which problems and repairs occurred, except for repairs that your company started. Your company learns about a current problem only if Deriba offers a repair for it. Deriba treats a location as a home until an administrator registers it as an office in the dashboard.</p>
+<p>If an administrator marks this Mac as a server, your company receives the same data as in an office, regardless of the location. Macs without a battery receive this mark automatically if nobody is signed in to macOS when they join the company. An administrator can remove the mark.</p>
+<h2>Repairs and tasks</h2>
+<p>The administrators and the help desk of your company can start the repairs that Deriba offers on this Mac. Administrators can also give tasks to Claude Code and Codex, two programs that can examine and change files. Deriba rejects these tasks unless you have allowed them on this Mac or your company has allowed them in its configuration profile.</p>
+{% endblock %}

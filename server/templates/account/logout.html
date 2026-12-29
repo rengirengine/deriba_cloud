@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Sign out{% endblock %}
+{% block content %}
+<h1>Sign out of Deriba?</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ redirect_field }}
+  <button type="submit" class="button">Sign out</button>
+</form>
+<p><a href="/app/">Cancel</a></p>
+{% endblock %}

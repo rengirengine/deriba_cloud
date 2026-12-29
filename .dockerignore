@@ -1,0 +1,17 @@
+**
+!web
+!server
+!assistant
+!downloads
+**/node_modules
+**/.next
+**/out
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/static_build
+**/tests
+**/*.test.ts
+**/*.test.tsx
+**/.env

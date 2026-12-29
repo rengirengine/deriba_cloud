@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Tickets{% endblock %}
+{% block content %}
+{% if is_done %}
+<h1>Deriba will send tickets to {{ email }}</h1>
+<p>The tickets contain all notifications about connection problems and the daily summary. An administrator of {{ company }} can change the address in the settings of the dashboard.</p>
+{% else %}
+<h1>Send tickets from {{ company }} to {{ email }}?</h1>
+<p>Deriba monitors and repairs the internet connections of the Macs in this company. If you confirm the address, it will receive all notifications about connection problems and the daily summary.</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="button">Confirm address</button>
+</form>
+{% endif %}
+{% endblock %}

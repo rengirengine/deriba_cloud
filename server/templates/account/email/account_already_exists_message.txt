@@ -1,0 +1,5 @@
+Your e-mail address already belongs to a Deriba account, but somebody tried to create another account with the same address. To sign in to the existing account, request a code on this page:
+
+{{ password_reset_url }}
+
+If you did not try to create an account, ignore this e-mail.

@@ -1,0 +1,5 @@
+{{ code }}
+
+To confirm that this e-mail address belongs to you, enter this code on the sign-in page of Deriba. The code is valid for up to 10 minutes.
+
+If you did not try to sign in with a Google or Microsoft account, ignore this e-mail. Nobody can sign in with your address without the code.

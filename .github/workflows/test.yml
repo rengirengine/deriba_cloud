@@ -1,0 +1,124 @@
+# docs/RUNNING.md describes the tests and the secrets.
+name: test
+
+on:
+  # The tests of the website compare the prices with docs/RUNNING.md.
+  pull_request:
+    paths: ['**', '!**/*.md', '!infra/**', 'docs/RUNNING.md']
+  push:
+    branches: [main]
+    tags: ['v[0-9]*']
+    paths: ['**', '!**/*.md', '!infra/**', 'docs/RUNNING.md']
+  workflow_dispatch:
+
+# A new push to a pull request cancels the run of the previous push.
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  # The same version as in the Dockerfile.
+  UV_PYTHON: '3.15'
+
+jobs:
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DERIBA_LOCAL: '1'
+      # Pull requests do not receive the secret.
+      HAS_CLI: ${{ github.event_name != 'pull_request' && secrets.DERIBA_READ_TOKEN != '' }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: deriba_cloud/server
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: deriba_cloud
+          persist-credentials: false
+      - if: env.HAS_CLI != 'true' && github.event_name != 'pull_request'
+        run: echo "::warning::The tests with the program of the Macs are skipped, because the secret DERIBA_READ_TOKEN is missing (docs/RUNNING.md)."
+      # Two tests require this repository beside deriba_cloud.
+      - if: env.HAS_CLI == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/deriba_cli
+          token: ${{ secrets.DERIBA_READ_TOKEN }}
+          path: deriba_cli
+          persist-credentials: false
+      - if: env.HAS_CLI == 'true'
+        uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache-dependency-path: deriba_cli/go/go.sum
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: docker compose up -d --wait database
+      - run: uv run python manage.py makemigrations --check
+      - name: uv run pytest
+        run: |
+          uv run pytest -rs | tee "$RUNNER_TEMP/report"
+          if [ "$HAS_CLI" = true ] && grep -q ^SKIPPED "$RUNNER_TEMP/report"; then
+            echo "::error::No test may be skipped here."
+            exit 1
+          fi
+
+  assistant:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: assistant
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.14.0
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
+
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run types
+      - run: npm test
+      - run: npm run build
+      # Releases require the name and address of the operator.
+      - if: github.ref_type == 'tag'
+        run: npm run check:release
+
+  images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: docker build --target server .
+      - run: docker build --target assistant .
