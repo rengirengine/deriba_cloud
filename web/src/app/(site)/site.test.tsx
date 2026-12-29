@@ -6,6 +6,7 @@ import { render, screen, within } from "@testing-library/react";
 import axe from "axe-core";
 import type { ReactNode } from "react";
 import { euros, PERSONAL_PRICE, SEAT_PRICE, SEAT_PRICES } from "@/prices";
+import { PAGES } from "@/wiki/pages";
 import MacLayout from "../app-store/layout";
 import PrivacyOfAppStoreAppPage from "../app-store/privacy/page";
 import SupportOfAppStoreAppPage from "../app-store/support/page";
@@ -105,9 +106,11 @@ test("the page Prices contains only the price for one person, and says which fea
   const rows = within(screen.getByRole("table")).getAllByRole("row").slice(1);
   const locked = rows.filter((row) => row.children[1]!.textContent === "No").map((row) => row.children[0]!.textContent);
   expect(locked).toHaveLength(5);
-  // The command line lists the same features.
-  const list = readFileSync("../../deriba_cli/wiki/install.md", "utf8").split("## License")[1]!.split("\n## ")[0]!;
-  expect(list.match(/^- /gm)).toHaveLength(locked.length);
+  // The help page about the installation lists the same features.
+  const { blocks } = PAGES.find(({ name }) => name === "install")!;
+  const afterHeading = blocks.slice(blocks.findIndex((block) => block.kind === "heading" && block.id === "license"));
+  const list = afterHeading.find((block) => block.kind === "list");
+  expect(list?.items).toHaveLength(locked.length);
 });
 
 test("the page for companies shows one price per seat, also in dollars and pounds", () => {
